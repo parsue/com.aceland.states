@@ -80,19 +80,19 @@ namespace AceLand.States
             return this;
         }
 
-        public IState InjectActions(Action enter = null, Action update = null, Action exit = null)
+        public IState InjectActions(Action? enter = null, Action? update = null, Action? exit = null)
         {
             _updater.InjectActions(enter, update, exit);
             return this;
         }
 
-        public IState RemoveActions(Action enter = null, Action update = null, Action exit = null)
+        public IState RemoveActions(Action? enter = null, Action? update = null, Action? exit = null)
         {
             _updater.RemoveActions(enter, update, exit);
             return this;
         }
 
-        public bool CompareTo(IAnyState other) =>
+        public bool CompareTo(IAnyState? other) =>
             other is not null && ReferenceEquals(this, other) && Name == other.Name;
     }
 }

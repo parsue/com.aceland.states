@@ -23,7 +23,7 @@ namespace AceLand.States
         }
 
         private readonly PlayerLoopPoint _playerLoopPoint;
-        private IFrameHandle _systemHandle;
+        private IFrameHandle? _systemHandle;
 
         public override IStateMachine Start()
         {

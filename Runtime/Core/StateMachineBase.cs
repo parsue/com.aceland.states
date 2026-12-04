@@ -1,4 +1,5 @@
-﻿using System;
+﻿#nullable enable
+using System;
 using System.Collections.Generic;
 using AceLand.States.Exceptions;
 using AceLand.States.ProjectSetting;
@@ -11,7 +12,7 @@ namespace AceLand.States.Core
 {
     public abstract partial class StateMachineBase : IStateMachine
     {
-        private protected StateMachineBase(string id, IState[] states, IAnyState firstState,
+        private protected StateMachineBase(string? id, IState[] states, IAnyState firstState,
             List<StateTransition> anyTransitions, List<StateTransition> transitions)
         {
             Id = id ?? Guid.NewGuid().ToString();
@@ -52,7 +53,7 @@ namespace AceLand.States.Core
         public IAnyState EntryState { get; }
         public IAnyState ExitState { get; }
         public IAnyState StartState { get; }
-        public IAnyState CurrentState { get; private set; }
+        public IAnyState? CurrentState { get; private set; }
         
         private protected static StatesSettings Settings => StatesUtils.Settings;
         private static bool PrintLogging => Settings.PrintLogging;
@@ -98,10 +99,10 @@ namespace AceLand.States.Core
             }
         }
 
-        public IState GetState(string stateName) => GetStateByName(stateName);
-        public IState GetState<T>(T stateName) where T : Enum => GetStateByName(stateName.ToString());
+        public IState? GetState(string stateName) => GetStateByName(stateName);
+        public IState? GetState<T>(T stateName) where T : Enum => GetStateByName(stateName.ToString());
 
-        private protected void StateTransition()
+        private void StateTransition()
         {
             if (!this.IsStateTransition(_anyTransitions, _transitions,
                     out var nextState, out var isAny))
@@ -114,7 +115,7 @@ namespace AceLand.States.Core
             CurrentState?.StateEnter();
         }
 
-        private protected void StateUpdate()
+        private void StateUpdate()
         {
             CurrentState?.StateUpdate();
         }
@@ -137,7 +138,7 @@ namespace AceLand.States.Core
                 Debug.Log($"[{Id}] State Transition : Exit");
         }
 
-        private IState GetStateByName(string name)
+        private IState? GetStateByName(string name)
         {
             if (Disposed) return null;
 
