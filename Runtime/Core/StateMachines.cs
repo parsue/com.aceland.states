@@ -1,9 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using AceLand.States.ProjectSetting;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace AceLand.States.Core
 {
+#if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     internal static class StateMachines
     {
         private static StatesSettings Settings => StatesUtils.Settings;
