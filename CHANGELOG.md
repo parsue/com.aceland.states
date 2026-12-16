@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [3.0.7] = 2026-12-17
+- add `GetStateMachineCoroutine` for platform not support `System.Threading.Thread`
+
 ## [3.0.6] - 2026-12-10
 - remove from Lifecycle module, use self bootstrapper
 
