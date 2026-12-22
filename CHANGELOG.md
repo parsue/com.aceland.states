@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [3.0.8] = 2026-12-17
+- change `GetStateMachineCoroutine` to auto start coroutine and returning `Coroutine`
+
 ## [3.0.7] = 2026-12-17
 - add `GetStateMachineCoroutine` for platform not support `System.Threading.Thread`
 

@@ -15,10 +15,10 @@ namespace AceLand.States
         public static Task<IStateMachine> GetAsync<TEnum>(TEnum id) where TEnum : Enum => 
             GetStateMachineAsync(id.ToString());
 
-        public static IEnumerator GetCoroutine(string id, Action<IStateMachine> action) => 
-            GetStateMachineCoroutine(id, action);
-        public static IEnumerator GetCoroutine<TEnum>(TEnum id, Action<IStateMachine> action) where TEnum : Enum => 
-            GetStateMachineCoroutine(id.ToString(), action);
+        public static Coroutine GetCoroutine(string id, Action<IStateMachine> action) => 
+            LifecycleHost.CoroutineRunner.StartCoroutine(GetStateMachineCoroutine(id, action));
+        public static Coroutine GetCoroutine<TEnum>(TEnum id, Action<IStateMachine> action) where TEnum : Enum => 
+            LifecycleHost.CoroutineRunner.StartCoroutine(GetStateMachineCoroutine(id.ToString(), action));
 
         public static IStateMachine Get(string id) =>
             StateMachines.TryGetMachine(id, out var stateMachine) ? stateMachine : null;
@@ -58,6 +58,8 @@ namespace AceLand.States
                 
                 yield break;
             }
+            
+            throw new StateMachineNotFoundException($"State Machine [{id}] is not found");
         }
     }
 }
